@@ -42,3 +42,29 @@ A basic implementation of uuid.
   (is (not (index-uuid? je-uuid0)))
   (is (not (index-uuid? random-uuid0))))
 ```
+
+#simpleArk.uuidi
+
+Uses a simple counter for random uuids, for repeatable test results.
+
+* (lsw uuid) - returns the least significant word, i.e. the counter.
+* (builder) - returns a build function for use with comp.
+
+```
+(deftest uuid0
+  (def ark-db ((comp
+                 (uuidi/builder))
+                {}))
+  (def je-uuid0 (journal-entry-uuid ark-db))
+  (def random-uuid0 (random-uuid ark-db))
+  (def index-uuid0 (index-uuid ark-db :classifier/z))
+
+  (is (journal-entry-uuid? je-uuid0))
+  (is (random-uuid? random-uuid0))
+  (is (index-uuid? index-uuid0))
+
+  (is (= 1 (uuidi/lsw random-uuid0)))
+  (is (= 2 (uuidi/lsw (random-uuid ark-db))))
+  (is (= 3 (uuidi/lsw (random-uuid ark-db))))
+  (is (= 4 (uuidi/lsw (random-uuid ark-db)))))
+```
