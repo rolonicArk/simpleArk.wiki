@@ -32,7 +32,8 @@ Logging is done to an async channel.
 * (get-chan this) returns the log channel.
 * (get-msg this) - waits for, and then returns a message from the log channel.
 This is a convenience function which just does a (async/<!! (get-chan this)).
-* (builder) (builder chan) - returns a build function for use by comp.
+* (builder) (builder & {:keys [chan] :or {chan (async/chan 100)}}) - 
+returns a build function for use by comp.
 chan is optional, with a default of (async/chan 100).
 
 ```
