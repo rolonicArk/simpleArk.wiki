@@ -20,9 +20,10 @@ Log messages are printed.
   (def c ((comp
             (log0/builder))
            {}))
-  (println (keys c))
   (error! c 1 2 3)
   )
+
+>>> :log/error! (1 2 3)
 ```
 
 #simpleArk.logt
