@@ -8,13 +8,15 @@ A log API.
 * (debug! this & s) - log a debug message
 * (error! this & s) - log a error message
 
-    (deftest log0
-      (def c ((comp
-                (log0/builder))
-               {}))
-      (println (keys c))
-      (error! c 1 2 3)
-      )
+```
+(deftest log0
+  (def c ((comp
+            (log0/builder))
+           {}))
+  (println (keys c))
+  (error! c 1 2 3)
+  )
+```
 
 #simpleArk.log0
 
