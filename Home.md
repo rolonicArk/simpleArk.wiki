@@ -6,4 +6,5 @@ Of course, to be able to switch between components means defining a common API.
 
 * [log](/rolonicArk/simpleArk/wiki/log) - a log component.
 * [closer](/rolonicArk/simpleArk/wiki/closer) - manages a stack of close functions.
+* [uuid](/rolonicArk/simpleArk/wiki/uuid) - supports several types of UUID.
 
