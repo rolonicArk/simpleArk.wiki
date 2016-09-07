@@ -8,6 +8,13 @@ A log API.
 * (debug! this & s) - log a debug message
 * (error! this & s) - log a error message
 
+#simpleArk.log0
+
+A basic implementation of log.
+Log messages are printed.
+
+* (builder) - returns a build function for use by comp.
+
 ```
 (deftest log0
   (def c ((comp
@@ -17,13 +24,6 @@ A log API.
   (error! c 1 2 3)
   )
 ```
-
-#simpleArk.log0
-
-A basic implementation of log.
-Log messages are printed.
-
-* (builder) - returns a build function for use by comp.
 
 #simpleArk.logt
 
@@ -35,3 +35,13 @@ Logging is done to an async channel.
 This is a convenience function which just does a (async/<!! (get-chan this)).
 * (builder) (builder chan) - returns a build function for use by comp.
 chan is optional, with a default of (async/chan 100).
+
+```
+(deftest logt
+  (def c ((comp
+            (logt/builder :chan (async/chan 3)))
+           {}))
+  (warn! c 1 2 3)
+  (def l1 (logt/get-msg c))
+  (is (= [:log/warn! 1 2 3] l1)))
+```
