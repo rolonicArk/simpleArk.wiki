@@ -13,7 +13,7 @@ A log API.
 A basic implementation of log.
 Log messages are printed.
 
-* (builder) - returns a build function for use by comp.
+* (builder) - returns a build function for use with comp.
 
 ```
   (def c ((comp
@@ -33,13 +33,14 @@ Logging is done to an async channel.
 * (get-msg this) - waits for, and then returns a message from the log channel.
 This is a convenience function which just does a (async/<!! (get-chan this)).
 * (builder) (builder & {:keys [chan] :or {chan (async/chan 100)}}) - 
-returns a build function for use by comp.
+returns a build function for use with comp.
 
 ```
+(def c ((comp
+          (logt/builder :chan (async/chan 3)))
+         {}))
+
 (deftest logt
-  (def c ((comp
-            (logt/builder :chan (async/chan 3)))
-           {}))
   (warn! c 1 2 3)
   (def l1 (logt/get-msg c))
   (is (= [:log/warn! 1 2 3] l1)))
