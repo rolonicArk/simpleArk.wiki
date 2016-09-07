@@ -16,12 +16,10 @@ Log messages are printed.
 * (builder) - returns a build function for use by comp.
 
 ```
-(deftest log0
   (def c ((comp
             (log0/builder))
            {}))
   (error! c 1 2 3)
-  )
 
 >>> :log/error! (1 2 3)
 ```
