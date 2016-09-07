@@ -20,6 +20,8 @@ Log messages are printed.
 An asynchronous implementation of log, useful for checking the messages being logge.
 Logging is done to an async channel.
 
-* (get-msg this) - Waits for, and then returns a message from the log channel.
+* (get-chan this) returns the log channel.
+* (get-msg this) - waits for, and then returns a message from the log channel.
+This is a convenience function which just does a (async/<!! (get-chan this)).
 * (builder) (builder chan) - returns a build function for use by comp.
 chan is optional, with a default of (async/chan 100).
