@@ -34,7 +34,6 @@ Logging is done to an async channel.
 This is a convenience function which just does a (async/<!! (get-chan this)).
 * (builder) (builder & {:keys [chan] :or {chan (async/chan 100)}}) - 
 returns a build function for use by comp.
-chan is optional, with a default of (async/chan 100).
 
 ```
 (deftest logt
