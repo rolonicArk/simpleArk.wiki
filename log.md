@@ -15,7 +15,7 @@ This is a convenience function which just does a (async/<!! (get-chan this)).
 
 A basic implementation of log.
 Log messages are printed.
-(**get-chan** returns null.)
+(And **get-chan** returns null.)
 
 * (builder) - returns a build function for use with comp.
 
