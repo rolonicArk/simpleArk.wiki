@@ -7,11 +7,15 @@ A log API.
 * (warn! this & s) - log a warn message
 * (debug! this & s) - log a debug message
 * (error! this & s) - log a error message
+* (get-chan this) returns the log channel. May return null.
+* (get-msg this) - waits for, and then returns a message from the log channel.
+This is a convenience function which just does a (async/<!! (get-chan this)).
 
 #simpleArk.log0
 
 A basic implementation of log.
 Log messages are printed.
+(**get-chan** returns null.)
 
 * (builder) - returns a build function for use with comp.
 
@@ -26,12 +30,9 @@ Log messages are printed.
 
 #simpleArk.logt
 
-An asynchronous implementation of log, useful for checking the messages being logge.
+An asynchronous implementation of log, useful for checking the messages being logged.
 Logging is done to an async channel.
 
-* (get-chan this) returns the log channel.
-* (get-msg this) - waits for, and then returns a message from the log channel.
-This is a convenience function which just does a (async/<!! (get-chan this)).
 * (builder) (builder & {:keys [chan] :or {chan (async/chan 100)}}) - 
 returns a build function for use with comp.
 
