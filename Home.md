@@ -8,4 +8,4 @@ Of course, to be able to switch between components means defining a common API.
 * [closer](/rolonicArk/simpleArk/wiki/closer) - manages a stack of close functions.
 * [uuid](/rolonicArk/simpleArk/wiki/uuid) - supports several types of UUID
 as described by [IETF RFC4122](http://www.ietf.org/rfc/rfc4122.txt).
-
+* [ark-db](/rolonicArk/simpleArk/wiki/ark-db) - the database.
