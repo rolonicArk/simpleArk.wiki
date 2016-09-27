@@ -43,7 +43,8 @@ Does not support async-process-transaction!.
 An asynchronous and non-durable implementation of ark-db.
 
 
-* (builder) - returns a build function for use with comp.
+* (builder & {:keys [tran-chan name] :or {tran-chan (async/chan 100) name "ark-dba0"}}) - 
+returns a build function for use with comp.
 
 ```
   (def ark-dba0 ((comp
@@ -60,3 +61,7 @@ An asynchronous and non-durable implementation of ark-db.
     (finally
       (closer/close-all ark-dba0))))
 ```
+
+#simpleArk.ark-dba1
+
+An asynchronous implementation of ark-db that uses a transaction log.
