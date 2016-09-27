@@ -33,7 +33,7 @@ Does not support async-process-transaction!.
                 {}))
   (ark-db/open-ark! ark-db)
   (try
-    (test0 ark-db)
+    ; ...
     (finally
       (closer/close-all ark-db)))
 ```
