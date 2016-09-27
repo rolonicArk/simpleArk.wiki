@@ -37,3 +37,26 @@ Does not support async-process-transaction!.
     (finally
       (closer/close-all ark-db0)))
 ```
+
+#simpleArk.ark-dba0
+
+An asynchronous and non-durable implementation of ark-db.
+
+
+* (builder) - returns a build function for use with comp.
+
+```
+  (def ark-dba0 ((comp
+                 (ark-db/builder)
+                 (ark-dba0/builder)
+                 (ark-value0/builder)
+                 (uuidi/builder)
+                 (closer/builder)
+                 (log0/builder))
+                {}))
+  (ark-db/open-ark! ark-dba0)
+  (try
+    ; ...
+    (finally
+      (closer/close-all ark-dba0))))
+```
