@@ -22,3 +22,18 @@ A synchronous and non-durable implementation of ark-db.
 Does not support async-process-transaction!.
 
 * (builder) - returns a build function for use with comp.
+
+```
+  (def ark-db ((comp
+                 (ark-db/builder)
+                 (ark-db0/builder)
+                 (ark-value0/builder)
+                 (uuidi/builder)
+                 (logt/builder))
+                {}))
+  (ark-db/open-ark! ark-db)
+  (try
+    (test0 ark-db)
+    (finally
+      (closer/close-all ark-db)))
+```
