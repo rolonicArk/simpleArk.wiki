@@ -35,5 +35,5 @@ Does not support async-process-transaction!.
   (try
     ; ...
     (finally
-      (closer/close-all ark-db)))
+      (closer/close-all ark-db0)))
 ```
