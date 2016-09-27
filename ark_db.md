@@ -24,14 +24,14 @@ Does not support async-process-transaction!.
 * (builder) - returns a build function for use with comp.
 
 ```
-  (def ark-db ((comp
+  (def ark-db0 ((comp
                  (ark-db/builder)
                  (ark-db0/builder)
                  (ark-value0/builder)
                  (uuidi/builder)
                  (logt/builder))
                 {}))
-  (ark-db/open-ark! ark-db)
+  (ark-db/open-ark! ark-db0)
   (try
     ; ...
     (finally
