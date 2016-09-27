@@ -28,6 +28,7 @@ Does not support async-process-transaction!.
                  (ark-db/builder)
                  (ark-db0/builder)
                  (ark-value0/builder)
+                 (closer/builder)
                  (uuidi/builder)
                  (log0/builder))
                 {}))
