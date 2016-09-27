@@ -10,3 +10,4 @@ Of course, to be able to switch between components means defining a common API.
 * [[ark_db]] - the database.
 * [[tlog]] - transaction logger.
 * [[pub]] - transaction publisher.
+* [[ark_value]] - the value of the database.
