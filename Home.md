@@ -8,3 +8,4 @@ Of course, to be able to switch between components means defining a common API.
 * [[closer]] - manages a stack of close functions.
 * [[uuid]] - supports several types of UUID as described by [IETF RFC4122](http://www.ietf.org/rfc/rfc4122.txt).
 * [[ark_db]] - the database.
+* [[tlog]] - transaction logger.
