@@ -13,8 +13,6 @@ transaction asynchronously. On completion, either a journal entry uuid or an Exc
 returned via the response channel. Optional.
 * (get-ark-value this) returns the value of the database. Used for queries.
 * (builder) - compose the ark database factory.
-* (update-ark-db this je-uuid transaction-name edn-string) common code used by implementations of ark-db. 
-* (init-ark! this ark-value) common code used by implementations of ark-db.
 
 #simpleArk.ark-db0
 
