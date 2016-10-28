@@ -111,3 +111,4 @@ A few points to note here:
 * The UUID for the Bob rolon is created outside of the scope of a transaction and is passed in as the first value in the edn string for both the update and destroy transactions.
 * The second value in the update transaction edn string is a map which holds the properties to be assigned to the rolon; the third value is a map which holds the properties to be assigned to the journal entry rolon.
 * The destroy transaction has only one map in the edn string. That map holds the properties to be assigned to the journal entry.
+* The first update transaction above illustrates how to assign a set to a property. In this case the set name is *brothers* and the members of the set are *John* and *Jeff*.
