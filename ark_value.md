@@ -112,3 +112,4 @@ A few points to note here:
 * The second value in the update transaction edn string is a map which holds the properties to be assigned to the rolon; the third value is a map which holds the properties to be assigned to the journal entry rolon.
 * The destroy transaction has only one map in the edn string. That map holds the properties to be assigned to the journal entry.
 * The first update transaction above illustrates how to assign a set to a property. In this case the set name is *brothers* and the members of the set are *John* and *Jeff*.
+* The rolon created above was given a name, *Bob*, which was assigned to the classifier property :classifier/name. When a value is assigned to a classifier property on a rolon, the index rolon for that property is updated with the property value and the UUID of that rolon. More on this later.
