@@ -159,7 +159,7 @@ The destroy rolon transaction makes use of both the update-properties and the de
   [ark-value n s]
   (let [je-uuid (get-current-journal-entry-uuid ark-value)
         [uuid je-properties-map] (read-string s)
-        je-properties (mapish/mapish [:classifier/headline] (str "destroy rolon " s))
+        je-properties (create-mi ark-value [:classifier/headline] (str "destroy rolon " s))
         je-properties (into je-properties je-properties-map)]
     (-> ark-value
         (update-properties je-uuid je-properties)
