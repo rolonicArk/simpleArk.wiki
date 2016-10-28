@@ -1,4 +1,4 @@
-The ark is a non-SQL database or, more specifically, a non-datomic database. The value of the ark is a persistent, immutable data structure. So when the ark is "updated", the previous value is unchanged though the ark now has a new value. Updates to the ark are transactional, with each transaction creating an entry in the transaction log which is then evaluated. Re-evaluating the transaction log then will recreate the ark.
+The ark is a non-SQL database or, more specifically, a non-datomic database. The value of the ark is a persistent, immutable data structure. So when the ark is "updated", the previous value is unchanged though the ark now has a new value. Updates to the ark are transactional, with each transaction creating an entry in the transaction log which is then evaluated. Re-evaluating the transaction log recreate the ark.
 
 The ark holds a set of entities, which we call **Rolons**. The content of a rolon is a collection of property values, which change over time. for each property then there is a collection of values, keyed by the time of the change.
 
