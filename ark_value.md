@@ -17,3 +17,18 @@ The API for the ark-value component is defined using the mapish structure. This 
 * Mapish also supports sub-maps with the mi-sub function which select a range of property paths using a prefix path. So for example, you can select all the properties whose paths have the same first element, like [:descriptor/foo].
 
 Mapish is sometimes implemented over a sorted map, but sometimes it is a virtual structure implemented over the property change structures of a rolon. This allows you to access the values of the properties of a rolon for any given time.
+
+## Transactions
+
+As the value of the ark is an immutable, all functions which update the ark's value return a new value. But assigning a new value to the ark only takes place when a transaction is evaluated. So outside the scope of a transaction, functions which update the ark's value have little use.
+
+Transactions are implemented using the eval-transaction [multi-method](http://clojure.org/reference/multimethods). Here for example is the definition of a Hello world transaction:
+
+```
+(defmethod ark-value/eval-transaction ::hello-world!
+  [ark-value n s]
+  (println "Hello," s)
+  (let [je-uuid (ark-value/get-current-journal-entry-uuid ark-value)]
+    (ark-value/update-property ark-value je-uuid [:classifier/headline] "Just for fun!")))
+```
+
