@@ -113,3 +113,57 @@ A few points to note here:
 * The destroy transaction has only one map in the edn string. That map holds the properties to be assigned to the journal entry.
 * The first update transaction above illustrates how to assign a set to a property. In this case the set name is *brothers* and the members of the set are *John* and *Jeff*.
 * The rolon created above was given a name, *Bob*, which was assigned to the classifier property :classifier/name. When a value is assigned to a classifier property on a rolon, the index rolon for that property is updated with the property value and the UUID of that rolon. More on this later.
+
+## Updates
+
+There are 4 functions for updating the value of the ark. However, they must be called withing the scope of a transaction to have any effect.
+
+### (make-rolon ark-value rolon-uuid properties)
+
+1. ark-value is the value of the ark to be updated.
+1. rolon-uuid is the UUID of the rolon to be updated.
+1. properties is a Mapish structure whose keys are property paths.
+
+Returns the updated ark-value which contains the changes.
+
+### (destroy-rolon ark-value rolon-uuid)
+
+1. ark-value is the value of the ark to be updated.
+1. rolon-uuid is the UUID of the rolon to be updated.
+
+Returns the updated ark-value which contains the changes.
+
+### (update-properties ark-value rolon-uuid properties)
+
+1. ark-value is the value of the ark to be updated.
+1. rolon-uuid is the UUID of the rolon to be updated.
+1. properties is a Mapish structure whose keys are property paths.
+
+Returns the updated ark-value which contains the changes.
+
+### (update-property ark-value rolon-uuid property-path property-value)
+
+1. ark-value is the value of the ark to be updated.
+1. rolon-uuid is the UUID of the rolon to be updated.
+1. property-path is a vector that identifies a property.
+1. property-value is typically a scalar which is the value of a destructured property.
+
+Returns the updated ark-value which contains the change.
+
+### Example
+
+The destroy rolon transaction makes use of both the update-properties and the destroy-rolon functions:
+
+```
+(defmethod eval-transaction :ark/destroy-rolon-transaction!
+  [ark-value n s]
+  (let [je-uuid (get-current-journal-entry-uuid ark-value)
+        [uuid je-properties-map] (read-string s)
+        je-properties (mapish/mapish [:classifier/headline] (str "destroy rolon " s))
+        je-properties (into je-properties je-properties-map)]
+    (-> ark-value
+        (update-properties je-uuid je-properties)
+        (destroy-rolon uuid))))
+```
+
+Note that the properties for the journal entry are passed in an edn string as a map and then added to a Mapish structure before calling update-properties.
