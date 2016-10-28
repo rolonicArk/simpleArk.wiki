@@ -5,3 +5,13 @@ The ark holds a set of entities, which we call **Rolons**. The content of a rolo
 Property values are usually scalars rather than structures, as otherwise the entire structure would be replicated with each change. Property paths are used to identify properties and they are vectors, the first element being a keyword and the remaining elements serving as the path within the structure. Rolons then hold structures as fully destructured properties.
 
 Properties are of two types, classifiers and descriptors. Think of descriptors as the content of a rolon, while classifiers are used to identify a rolon. The paths for classifier properties are vectors with only one element. And for every classifier name there is an index rolon which can be used to identify all the rolons holding each value for that classifier.
+
+## Mapish
+
+The API for the ark-value component is defined using the mapish structure. This is a structure similar to sorted-map in its behavior, though it does not support all the operations of a map. But it does have a few enhancements as well:
+
+* Mapish uses a vector comparator function which orders vectors by value rather than by vector length. So [:descriptor/foo 1 42] comes before [:descriptor/foo 2] rather than after--which is clojure's default ordering for vectors.
+* Mapish supports sub-maps with the mi-sub function, which works a lot like clojure's own [subseq](https://clojuredocs.org/clojure.core/subseq) with a range of property paths.
+* Mapish also supports sub-maps with the mi-sub function which select a range of property paths using a prefix path. So for example, you can select all the properties whose paths have the same first element, like [:descriptor/foo].
+
+Mapish is sometimes implemented over a sorted map, but sometimes it is a virtual structure implemented over the property change structures of a rolon. This allows you to access the values of the properties of a rolon for any given time.
