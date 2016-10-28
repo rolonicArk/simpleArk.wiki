@@ -32,3 +32,82 @@ Transactions are implemented using the eval-transaction [multi-method](http://cl
     (ark-value/update-property ark-value je-uuid [:classifier/headline] "Just for fun!")))
 ```
 
+There are three arguments passed to the transaction:
+
+1. The current value of the ark.
+1. The keyword identifying the transaction. And
+1. A string, typically an edn string, though not in this case.
+
+The return value is the updated value for the ark.
+
+Invoking a transaction is done by calling process-transaction, and is thread-safe:
+
+```
+  (def hello-je-uuid (ark-db/process-transaction! ark-db ::hello-world! "Fred"))
+```
+
+There are 3 arguments passed to process-transaction:
+
+1. The ark to which the transaction is to be applied.
+1. The keyword identifying the transaction. And
+1. A string, typically an edn string, though not in this case.
+
+The return value is a timestamp of when the transaction was evaluated, in the form of a UUID. This UUID is also the identifier assigned to the journal entry rolon that was created when the transaction was evaluated.
+
+Transactions can also abort by throwing an exception:
+
+```
+(defmethod ark-value/eval-transaction ::trouble!
+  [ark-value n s]
+  (println "throwing exception")
+  (throw (new IllegalArgumentException)))
+```
+
+Any exception thrown while evaluating a transaction is passed back to the process-transaction function, which rethrows it:
+```
+  (try
+    (ark-db/process-transaction! ark-db ::trouble! "eek!")
+    (println ">>> did not receive expected exception")
+    (catch Exception e
+      (println "got expected exception")))
+```
+
+The ark-value component also defines convenience transactions for updating and deleting a rolon. And if the rolon does not exist, updating the rolon will also create it:
+
+```
+  (def bob-uuid (uuid/random-uuid ark-db))
+
+  (def make-bob-je-uuid
+    (ark-db/process-transaction!
+      ark-db
+      :ark/update-rolon-transaction!
+      (prn-str
+        [bob-uuid
+         {[:classifier/headline] "make bob"}
+         {[:descriptor/age] 8
+          [:classifier/name] "Bob"
+          [:descriptor/brothers "John"] true
+          [:descriptor/brothers "Jeff"] true}])))
+
+  (ark-db/process-transaction!
+    ark-db
+    :ark/update-rolon-transaction!
+    (prn-str
+      [bob-uuid
+       {[:classifier/headline] "bob update 1"}
+       {[:classifier/headline] "kissing is gross!"}]))
+
+  (def destroy-bob-je-uuid
+    (ark-db/process-transaction!
+      ark-db
+      :ark/destroy-rolon-transaction!
+      (prn-str
+        [bob-uuid
+         {[:classifier/headline] "destroy bob"}])))
+```
+
+A few points to note here:
+
+* The UUID for the Bob rolon is created outside of the scope of a transaction and is passed in as the first value in the edn string for both the update and destroy transactions.
+* The second value in the update transaction edn string is a map which holds the properties to be assigned to the rolon; the third value is a map which holds the properties to be assigned to the journal entry rolon.
+* The destroy transaction has only one map in the edn string. That map holds the properties to be assigned to the journal entry.
