@@ -166,4 +166,4 @@ The destroy rolon transaction makes use of both the update-properties and the de
         (destroy-rolon uuid))))
 ```
 
-Note that the properties for the journal entry are passed in an edn string as a map and then added to a Mapish structure before calling update-properties.
+Note that the properties for the journal entry are passed in an edn string as a map and then put into a Mapish structure before calling update-properties.
