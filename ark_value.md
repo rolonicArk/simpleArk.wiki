@@ -16,7 +16,7 @@ The API for the ark-value component is defined using the mapish structure. This 
 * Mapish supports sub-maps with the mi-sub function, which works a lot like clojure's own [subseq](https://clojuredocs.org/clojure.core/subseq) with a range of property paths.
 * Mapish also supports sub-maps with the mi-sub function which select a range of property paths using a prefix path. So for example, you can select all the properties whose paths have the same first element, like [:descriptor/foo].
 
-Mapish is sometimes implemented over a sorted map, but sometimes it is a virtual structure implemented over the property change structures of a rolon. This allows you to access the values of the properties of a rolon for any given time.
+Mapish is sometimes implemented over a sorted map, but sometimes it is a virtual structure implemented over the property change structures of a rolon. This allows you to access the values of the properties of a rolon for any given time. In general, the implementation will vary so the **(ark-value/create-mi ark-value & keyvals)** method should be used to create the appropriate structure.)
 
 ## Transactions
 
