@@ -2,7 +2,7 @@ The ark is a non-SQL database or, more specifically, a non-datomic database. The
 
 Re-evaluating the transaction log recreates the ark. And by preserving the timestamp of when each transaction was originally evaluated, the recreated ark can have a value that is equivalent to the original value.
 
-The ark holds a set of entities, which we call **Rolons**. The content of a rolon is a collection of property values, which change over time. for each property then there is a collection of values, keyed by the time of the change. There are three types of rolons: application rolons, journal rolons and index rolons. Journal rolons are created when a transaction is evaluated and are a superset of the transaction log entry.
+The ark holds a set of entities, which we call **Rolons**. The content of a rolon is a collection of property values, which change over time. For each property then there is a collection of values, keyed by the time of the change. There are three types of rolons: application rolons, journal rolons and index rolons. Journal rolons are created when a transaction is evaluated and are a superset of the transaction log entry.
 
 Property values are usually scalars rather than structures, as otherwise the entire structure would be replicated with each change. Property paths are used to identify properties and they are vectors, the first element being a keyword and the remaining elements serving as the path within a structure. Rolons then hold structures as fully destructured properties.
 
