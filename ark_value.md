@@ -167,3 +167,18 @@ The destroy rolon transaction makes use of both the update-properties and the de
 ```
 
 Note that the properties for the journal entry are passed in an edn string as a map and then put into a Mapish structure before calling update-properties.
+
+## Queries
+
+### (ark-db/get-ark-value ark-db)
+
+The get-ark-value function returns the latest ark value and is the first function called when making a database query. Not useful within the scope of a transaction.
+
+### (select-time ark-value je-uuid)
+
+The select-time function returns an earlier version of ark-value. Useful for queries of past time. Successive calls to this function can only visit earlier times, never later times. Can not be used within a transaction to unwind the ark to an earlier state.
+
+### (get-selected-time ark-value)
+
+Returns the selected time UUID, or nil if select-time has not been called.
+
