@@ -182,3 +182,54 @@ The select-time function returns an earlier version of ark-value. Useful for que
 
 Returns the selected time UUID, or nil if select-time has not been called.
 
+### (get-journal-entries ark-value)
+
+Returns a mapish of all the journal entry rolons.
+
+### (get-indexes ark-value)
+
+Returns a mapish of all the index rolons.
+
+### (get-random-rolons ark-value)
+
+Returns a mapish of all the application rolons.
+
+### (get-rolon ark-value uuid)
+
+Returns the identified rolon, or nil.
+
+### (get-rolon-uuid rolon)
+
+Returns the UUID of a rolon.
+
+### (get-changes-by-property ark-value rolon-uuid property-path)
+
+Returns a mapish with the values of the named property, keyed by timestamp UUID. Useful for exploring changes over time.
+
+### (get-changes-by-property ark-value rolon-uuid)
+
+Returns a mapish of all property changes, keyed by property path. The values are mapish holding all the property values, keyed by timestamp UUID.
+
+### (get-property-value ark-value rolon-uuid property-path)
+
+Returns the latest value of a property, or the value of the selected time if get-selected-time was called.
+
+### (get-property-values ark-value rolon-uuid)
+
+Returns a mapish of the latest properties of a rolon, or the values for the selected time if get-selected-time was called. The returned mapish holds the (scalar) values of the properties, keyed by property path.
+
+### (index-lookup ark-value index-uuid value)
+
+Returns a lazy sequence of the UUIDs of rolons having the given value within the specified index for the current or selected time.
+
+### (get-index-uuid ark-value index-name)
+
+Returns the UUID of an index rolon for the given classifier name, or nil.
+
+### (name-lookup ark-value rolon-name)
+
+Returns the UUID of a rolon with the given name assigned as the value of the [:classifier/name] property for the current or selected time. If more than one rolon has the same name, then one is arbitrarily chosen.
+
+### (get-descriptor-index ark-value index-uuid)
+
+Returns a lazy sequence of [value uuid], where uuid is the UUID of a rolon listed by the given index rolon as having the assigned value at the present or selected time for the classifier property of that index.
