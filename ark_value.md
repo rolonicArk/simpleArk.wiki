@@ -233,3 +233,11 @@ Returns a lazy sequence of the UUIDs of a rolons with the given name assigned as
 ### (get-descriptor-index ark-value index-uuid)
 
 Returns a lazy sequence of [value uuid], where uuid is the UUID of a rolon listed by the given index rolon as having the assigned value at the present or selected time for the classifier property of that index.
+
+### (get-updated-rolon-uuids ark-value je-uuid)
+
+Returns a lazy seq of the UUIDs of the rolons updated by a journal-entry rolon.
+
+### (get-modifying-journal-entry-uuids ark-value rolon-uuid)
+
+Returns a lazy seq of the UUIDs of the journal entries that updated a rolon.
