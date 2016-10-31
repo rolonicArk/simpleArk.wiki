@@ -228,7 +228,7 @@ Returns the UUID of an index rolon for the given classifier name, or nil.
 
 ### (name-lookup ark-value rolon-name)
 
-Returns the UUID of a rolon with the given name assigned as the value of the [:classifier/name] property for the current or selected time. If more than one rolon has the same name, then one is arbitrarily chosen.
+Returns a lazy sequence of the UUIDs of a rolons with the given name assigned as the value of the [:classifier/name] property for the current or selected time.
 
 ### (get-descriptor-index ark-value index-uuid)
 
