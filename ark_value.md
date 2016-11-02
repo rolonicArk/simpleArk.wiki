@@ -184,7 +184,7 @@ Returns the selected time UUID, or nil if select-time has not been called.
 
 ### (get-journal-entries ark-value)
 
-Returns a mapish of all the journal entry rolons.
+Returns a mapish of all the journal entry rolons up to (and including) the selected time.
 
 ### (get-indexes ark-value)
 
