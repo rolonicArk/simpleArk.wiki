@@ -8,7 +8,7 @@ Property values are usually scalars rather than structures, as otherwise the ent
 
 Properties are of two types, classifiers and descriptors. Think of descriptors as the content of a rolon, while classifiers are used to identify a rolon. The paths for classifier properties are vectors with only one element. All descriptor keywords are under the namespace, *content*. 
 
-Several namespaces are used for classifiers. When the value of a classifier is not a random UUID, the namespace is *index* and an index rolon is maintained for accessing rolons by the value of the index classifiers. Otherwise a pair of classifiers define a relationship between two rolons and no index is maintained. Relationships can be either bidirectional or asymmetrical and the classifiers are always created in pairs. For bidirectional relationships, the *bi-rel* classifier is used; for asymmetrical relationships, the *rel* and *inv-rel* namespaces are used.
+Several namespaces are used for classifiers: *index*, *bi-rel*, *rel* and *inv-rel*. When ta classifier is an index, the namespace is *index* and an index rolon is maintained for accessing rolons by the value of the index classifiers. Otherwise a pair of classifiers define a relationship between two rolons and no index is maintained. Relationships can be either bidirectional or asymmetrical and the classifiers are always created in pairs. For bidirectional relationships, the *bi-rel* classifier is used; for asymmetrical relationships, the *rel* and *inv-rel* namespaces are used. The values of relationship classifiers must be UUIDs.
 
 ## Mapish
 
