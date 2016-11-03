@@ -6,7 +6,9 @@ The ark holds a set of entities, which we call **Rolons**. The content of a rolo
 
 Property values are usually scalars rather than structures, as otherwise the entire structure would be replicated with each change. Property paths are used to identify properties and they are vectors, the first element being a keyword and the remaining elements serving as the path within a structure. Rolons then hold structures as fully destructured properties.
 
-Properties are of two types, classifiers and descriptors. Think of descriptors as the content of a rolon, while classifiers are used to identify a rolon. The paths for classifier properties are vectors with only one element. And for every classifier name there is an index rolon which can be used to identify all the rolons holding each value for that classifier.
+Properties are of two types, classifiers and descriptors. Think of descriptors as the content of a rolon, while classifiers are used to identify a rolon. The paths for classifier properties are vectors with only one element. All descriptor keywords are under the namespace, *content*. 
+
+Several namespaces are used for classifiers. When the value of a classifier is not a random UUID, the namespace is *index* and an index rolon is maintained for accessing rolons by the value of the index classifiers. Otherwise a pair of classifiers define a relationship between two rolons and no index is maintained. Relationships can be either bidirectional or asymmetrical and the classifiers are always created in pairs. For bidirectional relationships, the *bi-rel* classifier is used; for asymmetrical relationships, the *rel* and *inv-rel* namespaces are used.
 
 ## Mapish
 
