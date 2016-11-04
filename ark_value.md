@@ -154,6 +154,17 @@ Returns the updated ark-value which contains the changes.
 
 Returns the updated ark-value which contains the change.
 
+### (update-relation ark-value relation-name from-uuid to-uuid symmetrical add)
+
+1. ark-value is the value of the ark to be updated.
+1. relation-name is the keyword name of the keyword(s) defining the relationship.
+1. fromm-uuid is the UUID of the rolon that the relationship connects from.
+1. to-uuid is the UUID of the rolon that the relationship connects to.
+1. symmetrical is true for symmetrical relationships, and false for asymmetrical relationships. (bi-rel vs rel and inv-rel.)
+1. add is true is true when creating the relationship, and false when removing the relationship.
+
+Returns the updated ark-value which contains the change.
+
 ### Example
 
 The destroy rolon transaction makes use of both the update-properties and the destroy-rolon functions:
