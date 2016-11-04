@@ -10,6 +10,8 @@ Properties are of two types, classifiers and descriptors. Think of descriptors a
 
 Several namespaces are used for classifiers: *index*, *bi-rel*, *rel* and *inv-rel*. When ta classifier is an index, the namespace is *index* and an index rolon is maintained for accessing rolons by the value of the index classifiers. Otherwise a pair of classifiers define a relationship between two rolons and no index is maintained. Relationships can be either bidirectional or asymmetrical and the classifiers are always created in pairs. For bidirectional relationships, the *bi-rel* classifier is used; for asymmetrical relationships, the *rel* and *inv-rel* namespaces are used. The values of relationship classifiers must be UUIDs.
 
+For example, the modified relation connects a journal entry rolon to the rolons which it has modified. This is implemented with the classifiers *:rel/modified* and *:inv-rel/modified*.
+
 ## Mapish
 
 The API for the ark-value component is defined using the mapish structure. This is a structure similar to sorted-map in its behavior, though it does not support all the operations of a map. But it does have a few enhancements as well:
@@ -236,10 +238,6 @@ Returns a lazy sequence of the UUIDs of a rolons with the given name assigned as
 
 Returns a lazy sequence of [value uuid], where uuid is the UUID of a rolon listed by the given index rolon as having the assigned value at the present or selected time for the classifier property of that index.
 
-### (get-updated-rolon-uuids ark-value je-uuid)
+### (get-related-uuids ark-value uuid relation-keyword)
 
-Returns a lazy seq of the UUIDs of the rolons updated by a journal-entry rolon.
-
-### (get-modifying-journal-entry-uuids ark-value rolon-uuid)
-
-Returns a lazy seq of the UUIDs of the journal entries that updated a rolon.
+Returns a lazy seq of the related UUIDs.
